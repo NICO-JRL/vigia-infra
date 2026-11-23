@@ -916,7 +916,7 @@
       // Inicio › Destacados: these tools, in this order (each needs `resumen` and `vista`)
       destacados: ['arroz', 'simpa', 'enos'],
       herramientas: [
-        { id: 'arroz', grupos: ['panama'], nombre: 'Vigía Arroz', url: 'https://arroz.iicapanama.net',
+        { id: 'arroz', grupos: ['panama'], nombre: 'Vigía Arroz', url: 'https://arroz.vigia-agro.net',
           abrir: { es: 'Abrir Vigía Arroz',
             en: 'Open Vigía Arroz' },
           resumen: { es: 'Proyecta mes a mes la disponibilidad de arroz en Panamá.',
@@ -939,7 +939,7 @@
                 en: 'Opening inventory + production + imports − estimated consumption.' } },
           ] },
         // Vigía SIMPA — EN draft pending review
-        { id: 'simpa', grupos: ['panama'], nombre: 'Vigía SIMPA', url: 'https://simpa.iicapanama.net',
+        { id: 'simpa', grupos: ['panama'], nombre: 'Vigía SIMPA', url: 'https://simpa.vigia-agro.net',
           nombreLargo: { es: 'Simulador de Pérdidas Potenciales por El Niño en la Agricultura Panameña',
             en: 'Simulator of Potential El Niño Losses in Panamanian Agriculture' },
           abrir: { es: 'Abrir Vigía SIMPA',
@@ -964,7 +964,7 @@
                 en: 'Quintals lost to yield drop and to reduced planting, valued in balboas at MIDA reference prices.' } },
           ] },
         { id: 'enos', grupos: ['regional'], nombre: { es: 'Simulador ENOS',
-            en: 'ENSO Simulator' }, url: 'https://simulador-enos.iicapanama.net',
+            en: 'ENSO Simulator' }, url: 'https://simulador-enos.vigia-agro.net',
           abrir: { es: 'Abrir Simulador ENOS',
             en: 'Open ENSO Simulator' },
           resumen: { es: 'Proyecta arroz, maíz y frijol en la región hasta 2030.',
@@ -989,12 +989,12 @@
         // demos (prototypes under review), each in its country or the region — decided 19/10/2026
         { id: 'elnino', grupos: ['regional'], demo: true,
           nombre: { es: 'Tablero El Niño 2026–2027',
-            en: 'El Niño Dashboard 2026–2027' }, url: 'https://elnino.iicapanama.net',
+            en: 'El Niño Dashboard 2026–2027' }, url: 'https://elnino.vigia-agro.net',
           desc: { es: 'Tablero regional de seguimiento del fenómeno El Niño para Centroamérica y República Dominicana: reúne la lectura climática y su posible efecto sobre los ciclos agrícolas de la región. Es un prototipo en construcción, publicado para revisión — no sustituye información oficial.',
             en: 'Regional dashboard tracking the El Niño phenomenon across Central America and the Dominican Republic: it brings together the climate reading and its possible effect on the region’s agricultural cycles. It is a prototype under construction, published for review — it does not replace official information.' } },
         { id: 'enos-panel', grupos: ['regional'], demo: true,
           nombre: { es: 'Panel Regional Agroalimentario ENOS 2026–2027',
-            en: 'ENSO Regional Agrifood Dashboard 2026–2027' }, url: 'https://enos.iicapanama.net',
+            en: 'ENSO Regional Agrifood Dashboard 2026–2027' }, url: 'https://enos.vigia-agro.net',
           desc: { es: 'Panel regional que integra la señal climática del ENOS con el seguimiento agroalimentario de Centroamérica y República Dominicana, desarrollado por el IICA. Es un prototipo en construcción, publicado para revisión — no sustituye información oficial.',
             en: 'Regional dashboard that combines the ENSO climate signal with agrifood monitoring across Central America and the Dominican Republic, developed by IICA. It is a prototype under construction, published for review — it does not replace official information.' } },
         // FitoVisión — one demo per crop group (decided 19/10/2026), each in Panamá and in Extensión
@@ -1002,19 +1002,19 @@
         // EN drafts pending review
         { id: 'fitovision', grupos: ['panama', 'extension-digital'], demo: true,
           nombre: { es: 'FitoVisión Cereales · Maíz y arroz',
-            en: 'FitoVisión Cereales · Maize and rice' }, url: 'https://fitovision.iicapanama.net',
+            en: 'FitoVisión Cereales · Maize and rice' }, url: 'https://fitovision.vigia-agro.net',
           desc: { es: 'Diagnóstico fitosanitario y nutricional de maíz y arroz para productores de Panamá: a partir de los síntomas que se observan en campo, sobre una planta en 3D, indica el problema más probable y qué hacer, con cálculo de abono paso a paso e informe en PDF; el diagnóstico por foto llegará próximamente. Es un prototipo en construcción, publicado para revisión — no sustituye información oficial.',
             en: 'Plant-health and nutrition diagnosis of maize and rice for producers in Panama: from the symptoms seen in the field, on a 3D plant, it points to the most likely problem and what to do, with step-by-step fertiliser calculations and a PDF report; photo diagnosis is coming soon. It is a prototype under construction, published for review — it does not replace official information.' } },
         { id: 'fitovision-ccc', grupos: ['panama', 'extension-digital'], demo: true,
           nombre: { es: 'FitoVisión Cultivos tropicales · Cacao, café y caña de azúcar',
-            en: 'FitoVisión Cultivos tropicales · Cocoa, coffee and sugarcane' }, url: 'https://fitovision-tropicales.iicapanama.net',
+            en: 'FitoVisión Cultivos tropicales · Cocoa, coffee and sugarcane' }, url: 'https://fitovision-tropicales.vigia-agro.net',
           desc: { es: 'Diagnóstico fitosanitario y nutricional de cacao, café y caña de azúcar en Panamá: a partir de los síntomas que se observan en una planta en 3D y de los conteos en campo, orienta sobre el problema más probable y su nivel frente al umbral, con calculadora de fertilización con las fórmulas del MIDA, productos usados en Panamá e informe en PDF; el diagnóstico por foto llegará próximamente. Es un prototipo en construcción, publicado para revisión — no sustituye información oficial.',
             en: 'Plant-health and nutrition diagnosis of cocoa, coffee and sugarcane in Panama: from the symptoms seen on a 3D plant and field counts, it points to the most likely problem and its level against the threshold, with a fertiliser calculator using MIDA’s formulas, products used in Panama and a PDF report; photo diagnosis is coming soon. It is a prototype under construction, published for review — it does not replace official information.' } },
-        { id: 'terrasat', grupos: ['panama'], demo: true, nombre: 'TerraSAT', url: 'https://terrasat.iicapanama.net',
+        { id: 'terrasat', grupos: ['panama'], demo: true, nombre: 'TerraSAT', url: 'https://terrasat.vigia-agro.net',
           desc: { es: 'El productor elige provincia, región y cultivo, y ve en una sola pantalla cuánto se produce en su provincia, el clima del momento y lo normal del mes, El Niño y la lluvia de los últimos 30 días y el riesgo climático del Atlas de MiAmbiente para su cultivo, con recomendaciones y un informe en PDF. Es un prototipo en construcción, publicado para revisión — no sustituye información oficial.',
             en: 'Producers choose a province, region and crop and see on one screen how much is produced in their province, the current weather and the month’s normal, El Niño and the last 30 days of rain, and MiAmbiente’s Climate Risk Atlas for their crop, with recommendations and a PDF report. It is a prototype under construction, published for review — it does not replace official information.' } },
         // Capacitación: Chelsea's courses, starting with AgroAprende (a demo, like the others)
-        { id: 'agroaprende', grupos: ['capacitacion'], demo: true, nombre: 'AgroAprende', url: 'https://agroaprende.iicapanama.net',
+        { id: 'agroaprende', grupos: ['capacitacion'], demo: true, nombre: 'AgroAprende', url: 'https://agroaprende.vigia-agro.net',
           desc: { es: 'Cartillas interactivas de las Escuelas de Campo del IICA Panamá: cuatro módulos de agricultura urbana (introducción, siembra y manejo del huerto, del huerto a la cosecha y el emprendimiento, hidroponía y agricultura protegida), cada uno con un quiz que habilita el siguiente. Es un prototipo en construcción, publicado para revisión.',
             en: 'Interactive primers from IICA Panama’s Field Schools: four urban-agriculture modules (introduction, planting and managing the garden, from garden to harvest and enterprise, hydroponics and protected agriculture), each with a quiz that unlocks the next. It is a prototype under construction, published for review.' } }
       ]
@@ -1265,12 +1265,18 @@
       document.querySelectorAll('[data-set-lang]').forEach(function (b) {
         b.setAttribute('aria-current', b.getAttribute('data-set-lang') === lang ? 'true' : 'false');
       });
-      // hand the choice off to the tools via ?lang=
-      document.querySelectorAll('a[href*="iicapanama.net"]').forEach(function (a) {
+      // hand the choice off to the tools via ?lang=: every link to one of CATALOGO's tool URLs
+      // (matched on the address itself, whatever domain it names)
+      var herr = CATALOGO.herramientas.map(function (t) { return t.url ? sitio(t.url) : ''; }).filter(Boolean);
+      document.querySelectorAll('a[href]').forEach(function (a) {
+        if (herr.indexOf(sitio(a.href)) < 0) return;
         try { var u = new URL(a.href); u.searchParams.set('lang', lang); a.href = u.toString(); } catch (e) {}
       });
-      // persist: apex-domain cookie (shared with *.iicapanama.net tools) + localStorage fallback
-      try { document.cookie = 'vigia-lang=' + lang + ';path=/;max-age=31536000;domain=.iicapanama.net;samesite=lax'; } catch (e) {}
+      // persist: a cookie shared with the tools on this domain (cookieDomain) + localStorage fallback
+      try {
+        var d = cookieDomain(location.hostname);
+        document.cookie = 'vigia-lang=' + lang + ';path=/;max-age=31536000' + (d ? ';domain=' + d : '') + ';samesite=lax';
+      } catch (e) {}
       try { localStorage.setItem('vigia-lang', lang); } catch (e) {}
       updateTitle(); // nav labels just changed language — relabel the browser tab
     }
@@ -1278,8 +1284,26 @@
       var m = document.cookie.match('(?:^|; )' + name + '=([^;]*)');
       return m ? decodeURIComponent(m[1]) : null;
     }
+    // a link's address without its ?query and #hash (origin + path); '' if it isn't a URL
+    function sitio(href) {
+      try { var u = new URL(href, location.href); return u.origin + u.pathname; } catch (e) { return ''; }
+    }
+    // The vigia-lang cookie's Domain: the page's own host cut to its last two labels
+    // (vigia-agro.net, arroz.vigia-agro.net → .vigia-agro.net), so the portal and the tools
+    // share it on whatever domain they are served from. '' (a host-only cookie) on localhost,
+    // *.localhost, an IP address or a one-label host. Same logic in the three tools'
+    // frontend/src/lib/i18n.js (vigia-tools: arroz, simulador-enos, perdidas-pa).
+    function cookieDomain(host) {
+      host = String(host || '').toLowerCase();
+      if (/(^|\.)localhost$/.test(host) || /^[\d.]+$/.test(host) || host.indexOf(':') > -1) return '';
+      var labels = host.split('.');
+      return labels.length < 2 ? '' : '.' + labels.slice(-2).join('.');
+    }
     function initLang() {
       cacheOriginals();
+      // An older host-only vigia-lang (written before the cookie carried a Domain) is listed
+      // ahead of the shared one and would shadow it: drop it first, so the shared cookie wins.
+      try { if (cookieDomain(location.hostname)) document.cookie = 'vigia-lang=;path=/;max-age=0;samesite=lax'; } catch (e) {}
       var q = new URLSearchParams(location.search).get('lang');
       var stored = q || readCookie('vigia-lang');
       if (!stored) { try { stored = localStorage.getItem('vigia-lang'); } catch (e) {} }
