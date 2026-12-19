@@ -252,6 +252,12 @@
   .herr-vista{container:hvista/inline-size}
   .grp{margin-top:40px}
   .grp:first-of-type{margin-top:30px}
+  /* the tab's second section (Herramientas institucionales), under the collection: its own large title
+     over a hairline, as the tab's head, at the distance the tab's head keeps from the top */
+  .herr-sec{margin-top:56px}
+  /* its row sits on the title's hairline */
+  .herr-sec + .grp{margin-top:0}
+  .herr-sec + .grp > .rrow{border-top:0}
   /* type follows the scale the other screens use: 30px titles, 19px subheads (as the Cómo trabaja and
      Destacados card titles), 16.5px body, 14px secondary text and links (as the Destacados cards) */
   .grp-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 24px;flex-wrap:wrap;margin-bottom:14px}
@@ -286,7 +292,7 @@
   @container hvista (max-width:599px){
     .rrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 22px}
     .rrow-go{grid-column:2}
-    /* a thematic row (Extensión digital) has no icon column */
+    /* a thematic row (Extensión digital, Herramientas institucionales) has no icon column */
     .rrow-tema{grid-template-columns:minmax(0,1fr)}
     .rrow-tema .rrow-go{grid-column:1}
   }
@@ -612,9 +618,10 @@
         </div>
         <span class="herr-count" data-catalogo-total></span>
       </div>
-      <!-- El índice (los países, la región, Extensión digital) y las vistas
-           por grupo (#herramientas/<grupo>) los genera renderCatalogo() a partir de CATALOGO, en el
-           script, en lugar de este marcador. Aquí no se escribe ningún país ni ninguna herramienta. -->
+      <!-- El índice (los países, la región, Extensión digital y, debajo, la sección Herramientas
+           institucionales) y las vistas por grupo (#herramientas/<grupo>) los genera renderCatalogo()
+           a partir de CATALOGO, en el script, en lugar de este marcador. Aquí no se escribe ningún
+           país ni ninguna herramienta. -->
       <div data-catalogo-vistas></div>
     </div>
   </section>
@@ -871,9 +878,10 @@
     //
     // A tool entry:
     //   grupos    where it is listed, in this list's order: a country's id, 'regional', a
-    //             theme's id ('extension-digital'), or 'capacitacion' (the Capacitación tab,
-    //             outside Herramientas). One entry can be listed in several groups — it is the
-    //             same entry, not a copy.
+    //             theme's id ('extension-digital'), 'institucionales' (the Herramientas
+    //             institucionales section, under the collection) or 'capacitacion' (the
+    //             Capacitación tab, outside Herramientas). One entry can be listed in several
+    //             groups — it is the same entry, not a copy.
     //   url       its link. EMPTY = not published yet: it is kept here but shown nowhere; a
     //             theme with nothing published (its row on the index and its view) stays hidden,
     //             and the Capacitación tab keeps its «En preparación» text.
@@ -913,6 +921,13 @@
       temas: [
         { id: 'extension-digital', nombre: { es: 'Extensión digital', en: 'Digital extension' }, fila: 'FitoVisión' }
       ],
+      // «Herramientas institucionales» (17/12/2026): the Herramientas tab's second section, under
+      // the collection (countries, region, themes) — its own large title over a hairline, as the
+      // tab's head, then one row (`fila`, what it holds, as a theme's) that opens its own view,
+      // #herramientas/institucionales. Its tools are listed only there (no country, region or
+      // theme), so nothing above it changes. Hidden, like a theme, while nothing in it is published.
+      institucionales: { id: 'institucionales', nombre: { es: 'Herramientas institucionales', en: 'Institutional tools' },
+        fila: { es: 'Escudo Lechero, SatParcela y FitoVisión', en: 'Escudo Lechero, SatParcela and FitoVisión' } },
       // Inicio › Destacados: these tools, in this order (each needs `resumen` and `vista`)
       destacados: ['arroz', 'simpa', 'enos'],
       herramientas: [
@@ -1023,7 +1038,36 @@
         // Capacitación: Chelsea's courses, starting with AgroAprende (a demo, like the others)
         { id: 'agroaprende', grupos: ['capacitacion'], demo: true, nombre: 'AgroAprende', url: 'https://agroaprende.vigia-agro.net',
           desc: { es: 'Cartillas interactivas de las Escuelas de Campo del IICA Panamá: cuatro módulos de agricultura urbana (introducción, siembra y manejo del huerto, del huerto a la cosecha y el emprendimiento, hidroponía y agricultura protegida), cada uno con un quiz que habilita el siguiente. Es un prototipo en construcción, publicado para revisión.',
-            en: 'Interactive primers from IICA Panama’s Field Schools: four urban-agriculture modules (introduction, planting and managing the garden, from garden to harvest and enterprise, hydroponics and protected agriculture), each with a quiz that unlocks the next. It is a prototype under construction, published for review.' } }
+            en: 'Interactive primers from IICA Panama’s Field Schools: four urban-agriculture modules (introduction, planting and managing the garden, from garden to harvest and enterprise, hydroponics and protected agriculture), each with a quiz that unlocks the next. It is a prototype under construction, published for review.' } },
+        // Herramientas institucionales (17/12/2026): six demos listed only in their own section
+        // (#herramientas/institucionales), not in Panamá or Extensión digital. Descriptions from
+        // each tool's own text; EN drafts pending review
+        { id: 'escudo-lechero', grupos: ['institucionales'], demo: true, nombre: 'Escudo Lechero', url: 'https://escudo-lechero.vigia-agro.net',
+          desc: { es: 'Herramienta del IICA Panamá para fincas lecheras: ayuda a ver si el pasto, el agua, la comida guardada y el dinero alcanzan, sobre todo en verano, y lleva los registros técnicos de la finca (animales, inventario, sanidad y nutrición), con el clima del lugar y un mapa satelital. Es un prototipo en construcción, publicado para revisión — no sustituye información oficial.',
+            en: 'An IICA Panama tool for dairy farms: it helps check whether pasture, water, stored feed and money will last, especially in the dry season, and keeps the farm’s technical records (animals, inventory, animal health and nutrition), with local weather and a satellite map. It is a prototype under construction, published for review — it does not replace official information.' } },
+        { id: 'satparcela', grupos: ['institucionales'], demo: true, nombre: 'SatParcela', url: 'https://satparcela.vigia-agro.net',
+          desc: { es: 'Plataforma de agricultura de precisión para los técnicos del MIDA que dan seguimiento a parcelas de cebolla: cada parcela se carga con su lindero y se sigue con imágenes de satélite (verdor y humedad de Sentinel-2, radar de Sentinel-1 y fotos de alta resolución), con historial de siembras y cosechas, visitas de campo con fotos, calculadoras de plantas y de fertilizante y el cierre agrícola del MIDA. Es un prototipo en construcción, publicado para revisión — no sustituye información oficial.',
+            en: 'A precision-agriculture platform for MIDA technicians who follow onion plots: each plot is loaded with its boundary and followed with satellite imagery (Sentinel-2 greenness and moisture, Sentinel-1 radar and high-resolution photos), with a planting and harvest history, field visits with photos, plant and fertiliser calculators and MIDA’s agricultural closing report. It is a prototype under construction, published for review — it does not replace official information.' } },
+        { id: 'fitovision-cebolla', grupos: ['institucionales'], demo: true,
+          nombre: { es: 'FitoVisión Cebolla',
+            en: 'FitoVisión Cebolla · Onion' }, url: 'https://fitovision-cebolla.vigia-agro.net',
+          desc: { es: 'Versión institucional (MIDA · IICA Panamá) para identificar plagas, enfermedades y alteraciones de la cebolla en Panamá: el técnico de campo diagnostica sobre una planta en 3D, registra fincas y visitas y genera el informe en PDF; la institución sigue el trabajo del personal técnico, valida las visitas y exporta los registros a Excel. Es un prototipo en construcción, publicado para revisión — no sustituye información oficial.',
+            en: 'Institutional version (MIDA · IICA Panama) for identifying pests, diseases and disorders of onion in Panama: field technicians diagnose on a 3D plant, record farms and visits and produce a PDF report; the institution follows its technical staff’s work, validates visits and exports the records to Excel. It is a prototype under construction, published for review — it does not replace official information.' } },
+        { id: 'fitovision-frutas', grupos: ['institucionales'], demo: true,
+          nombre: { es: 'FitoVisión Frutas tropicales · Piña, sandía y melón',
+            en: 'FitoVisión Frutas tropicales · Pineapple, watermelon and melon' }, url: 'https://fitovision-frutas.vigia-agro.net',
+          desc: { es: 'Versión institucional (MIDA · IICA Panamá) para el diagnóstico fitosanitario y nutricional de piña, sandía y melón en Panamá: el técnico de campo diagnostica sobre una planta en 3D, registra fincas y visitas y genera el informe en PDF; la institución sigue el trabajo del personal técnico, valida las visitas y exporta los registros a Excel. Es un prototipo en construcción, publicado para revisión — no sustituye información oficial.',
+            en: 'Institutional version (MIDA · IICA Panama) for plant-health and nutrition diagnosis of pineapple, watermelon and melon in Panama: field technicians diagnose on a 3D plant, record farms and visits and produce a PDF report; the institution follows its technical staff’s work, validates visits and exports the records to Excel. It is a prototype under construction, published for review — it does not replace official information.' } },
+        { id: 'fitovision-platano', grupos: ['institucionales'], demo: true,
+          nombre: { es: 'FitoVisión Plátano y banano',
+            en: 'FitoVisión Plátano y banano · Plantain and banana' }, url: 'https://fitovision-platano.vigia-agro.net',
+          desc: { es: 'Versión institucional (MIDA · IICA Panamá) para identificar plagas, enfermedades y alteraciones del plátano y el banano en Panamá: el técnico de campo diagnostica sobre la planta y el racimo en 3D, registra fincas y visitas y genera el informe en PDF; la institución sigue el trabajo del personal técnico, valida las visitas y exporta los registros a Excel. Es un prototipo en construcción, publicado para revisión — no sustituye información oficial.',
+            en: 'Institutional version (MIDA · IICA Panama) for identifying pests, diseases and disorders of plantain and banana in Panama: field technicians diagnose on a 3D plant and bunch, record farms and visits and produce a PDF report; the institution follows its technical staff’s work, validates visits and exports the records to Excel. It is a prototype under construction, published for review — it does not replace official information.' } },
+        { id: 'fitovision-raices', grupos: ['institucionales'], demo: true,
+          nombre: { es: 'FitoVisión Raíces y tubérculos · Yuca, ñame y papa',
+            en: 'FitoVisión Raíces y tubérculos · Cassava, yam and potato' }, url: 'https://fitovision-raices.vigia-agro.net',
+          desc: { es: 'Versión institucional (MIDA · IICA Panamá) para identificar plagas, enfermedades y alteraciones de la yuca, el ñame y la papa en Panamá: el técnico de campo diagnostica sobre una planta en 3D, registra fincas y visitas y genera el informe en PDF; la institución sigue el trabajo del personal técnico, valida las visitas y exporta los registros a Excel. Es un prototipo en construcción, publicado para revisión — no sustituye información oficial.',
+            en: 'Institutional version (MIDA · IICA Panama) for identifying pests, diseases and disorders of cassava, yam and potato in Panama: field technicians diagnose on a 3D plant, record farms and visits and produce a PDF report; the institution follows its technical staff’s work, validates visits and exports the records to Excel. It is a prototype under construction, published for review — it does not replace official information.' } }
       ]
     };
     // Section labels, both languages. Counts are never written by hand (renderCatalogo()).
@@ -1048,7 +1092,7 @@
       vista: { es: 'Vista ilustrativa', en: 'Illustrative view' },                                 // (new)
       vistaPh: { es: 'Imagen de vista previa', en: 'Preview image' }                               // (new)
     };
-    var VISTAS = []; // the level-2 views' ids (#herramientas/<id>): every country, the region, the themes shown
+    var VISTAS = []; // the level-2 views' ids (#herramientas/<id>): every country, the region, the themes shown, the institutional section
 
     // Renders the Herramientas section, the Destacados cards and the footer's tool list from
     // CATALOGO. Runs once, before initLang(), so cacheOriginals() captures the Spanish and
@@ -1083,7 +1127,10 @@
       var activos = ordenados.filter(function (p) { return de(p).length > 0; });
       // a theme with nothing published stays hidden: no heading, no row, no view
       var temas = CATALOGO.temas.filter(function (g) { return de(g).length > 0; });
-      var grupos = paises.concat([region], temas);
+      // the Herramientas institucionales section, under the collection: its own title, then a
+      // theme's row on the index and a theme's view; hidden like a theme while nothing in it is published
+      var inst = de(CATALOGO.institucionales).length > 0 ? CATALOGO.institucionales : null;
+      var grupos = paises.concat([region], temas, inst ? [inst] : []);
       grupos.forEach(function (g) { VISTAS.push(g.id); });
       // «herramientas activas»: every published tool once, demos aside
       var total = publicadas.filter(function (t) { return !t.demo; }).length;
@@ -1119,7 +1166,8 @@
       };
 
       // level 1 — the index: the countries in two columns of rows (a link when the country has
-      // tools), the region's row, then each theme with something published
+      // tools), the region's row, then each theme with something published, then the
+      // Herramientas institucionales section
       var fila = function (p) {
         var k = 'cat.pais.' + p.id + '.', nom = N(p), n = de(p).length, cnt = nHerr(n);
         return n
@@ -1137,12 +1185,18 @@
       };
       // a theme: the theme's name as the heading, then one row named after what it holds
       // (`fila`) that opens the theme's view — the region's row, without the regional mark
-      var tema = function (g) {
+      var temaFila = function (g) {
         var k = 'cat.tema.' + g.id + '.', cnt = nHerr(de(g).length), f = L(g.fila);
-        return '<div class="grp">' + grpHead(k + 'nombre', N(g)) +
-          '<a class="rrow rrow-tema" href="#herramientas/' + g.id + '" data-tab="herramientas" data-sub="' + g.id + '"' + regA('aria-label', k + 'aria', join({ es: f.es + ' (' + N(g).es + ')', en: f.en + ' (' + N(g).en + ')' }, cnt, ': ')) + '>' +
+        return '<a class="rrow rrow-tema" href="#herramientas/' + g.id + '" data-tab="herramientas" data-sub="' + g.id + '"' + regA('aria-label', k + 'aria', join({ es: f.es + ' (' + N(g).es + ')', en: f.en + ' (' + N(g).en + ')' }, cnt, ': ')) + '>' +
             '<span class="rrow-txt">' + tx('span', 'rrow-name', k + 'fila', f) + tx('span', 'rrow-sub', k + 'cuenta', cnt) + '</span>' +
-            '<span class="rrow-go">' + tx('span', '', 'cat.explorar', S.explorar) + arrow('mono-arrow') + '</span></a></div>';
+            '<span class="rrow-go">' + tx('span', '', 'cat.explorar', S.explorar) + arrow('mono-arrow') + '</span></a>';
+      };
+      var tema = function (g) { return '<div class="grp">' + grpHead('cat.tema.' + g.id + '.nombre', N(g)) + temaFila(g) + '</div>'; };
+      // the tab's second section (Herramientas institucionales): its name as a large title over a
+      // hairline, as the tab's head, then a theme's row
+      var seccion = function (g) {
+        return '<div class="herr-head herr-sec">' + tx('h2', '', 'cat.tema.' + g.id + '.nombre', N(g)) + '</div>' +
+          '<div class="grp">' + temaFila(g) + '</div>';
       };
       var indice = '<div class="herr-vista" data-vista="">' +
         '<div class="grp">' + grpHead('cat.porPais', S.porPais, paisesMeta) +
@@ -1156,9 +1210,11 @@
             '<span class="rrow-txt">' + tx('span', 'rrow-name', 'cat.region.nombre', REGION_NOMBRE) + tx('span', 'rrow-sub', 'cat.region.cuenta', regionCuenta) + '</span>' +
             '<span class="rrow-go">' + tx('span', '', 'cat.region.cta', nReg === 1 ? S.regionCta : S.regionCtaN) + arrow('mono-arrow') + '</span></a></div>' +
         temas.map(tema).join('') +
+        (inst ? seccion(inst) : '') +
         '</div>';
 
-      // level 2 — one view per country, for the region and per theme: the way back, the
+      // level 2 — one view per country, for the region, per theme and for the institutional
+      // section (laid out as a theme's): the way back, the
       // group's heading, (region) its member chips, the cards or the empty state, (country)
       // the cross-link to the region
       var chip = function (p) {
@@ -1185,7 +1241,7 @@
           }).join('') + '</div>' : '') + '</article>';
       };
       var vista = function (g) {
-        var esRegion = g === region, esTema = temas.indexOf(g) > -1, esPais = !esRegion && !esTema;
+        var esRegion = g === region, esTema = temas.indexOf(g) > -1 || g === inst, esPais = !esRegion && !esTema;
         var k = esRegion ? 'cat.region.' : esTema ? 'cat.tema.' + g.id + '.' : 'cat.pais.' + g.id + '.';
         var nom = N(g), lista = de(g), n = lista.length;
         var cnt = esRegion ? regionCuenta : (n ? nHerr(n) : S.sinHerr);
